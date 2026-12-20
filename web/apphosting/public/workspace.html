@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DocuSimilarity AI — Web Workspace</title>
+
+  <!-- PDF.js & Mammoth.js for reading PDF and DOCX in browser -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #070d19;
+      --panel: #101b30;
+      --panel-2: #14233d;
+      --border: #233757;
+      --text: #e8f1ff;
+      --muted: #9db4d6;
+      --accent: #38bdf8;
+      --accent-2: #60a5fa;
+      --cyan-card: #a5f3fc;
+      --yellow: #fef08a;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --warn: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #102347 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 13, 25, 0.85);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 0.3px;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .brand span { color: var(--accent); }
+
+    nav {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    nav a:hover { color: #fff; }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 3vw, 2.5rem);
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    @media (max-width: 800px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .box {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    .box h3 {
+      margin: 0 0 12px;
+      font-size: 1.05rem;
+      color: #fff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    input[type="file"] {
+      width: 100%;
+      margin-bottom: 10px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.03);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      padding: 9px;
+      cursor: pointer;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      background: #081120;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      outline: none;
+    }
+
+    textarea:focus { border-color: var(--accent); }
+
+    .meta {
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 22px 0;
+    }
+
+    button {
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 22px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.2s ease;
+    }
+
+    button:active { transform: scale(0.98); }
+    button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #38bdf8);
+      color: #03111f;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-print {
+      background: #dbeafe;
+      color: #0f172a;
+      display: none;
+    }
+
+    #status {
+      text-align: center;
+      color: var(--muted);
+      margin-bottom: 14px;
+      min-height: 20px;
+    }
+
+    .result-card {
+      background: linear-gradient(180deg, var(--panel-2), var(--panel));
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px;
+      margin-top: 16px;
+    }
+
+    .score-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+    }
+
+    .score {
+      font-size: 2.6rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .verdict {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+
+    .verdict.low { background: rgba(34,197,94,0.18); color: #86efac; }
+    .verdict.moderate { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .verdict.high { background: rgba(239,68,68,0.18); color: #fca5a5; }
+
+    .summary {
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0 0 18px;
+    }
+
+    .match {
+      background: #0c1629;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--yellow);
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .match-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .match p {
+      margin: 6px 0;
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    mark {
+      background: var(--yellow);
+      color: #000;
+      padding: 1px 3px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    @media print {
+      body { background: #fff; color: #000; }
+      header, .grid, .actions, #status, footer, .btn-print { display: none !important; }
+      .result-card { border: 1px solid #ccc; color: #000; background: #fff; }
+      .score { color: #0369a1; }
+      .summary, .match p { color: #000; }
+      .match { background: #fff; border-color: #ccc; }
+      mark { background: #fef08a; color: #000; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="/">DocuSimilarity <span>AI</span></a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/download/">Download App</a>
+    <a href="/privacy-policy/">Privacy Policy</a>
+    <a href="/delete-account/">Delete Account</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Browser Document Comparison</h1>
+    <p>Compare Master and Candidate documents directly in your browser using Gemini AI.</p>
+  </section>
+
+  <section class="grid">
+    <div class="box">
+      <h3>Master Document <span class="tag">SOURCE</span></h3>
+      <input type="file" id="masterFile" accept=".txt,.pdf,.docx,.md" />
+      <textarea id="masterText" placeholder="Upload a PDF/DOCX/TXT file or paste Master document text here..."></textarea>
+      <div class="meta" id="masterMeta">0 words</div>
+    </div>
+
+    <div class="box">
+      <h3>Candidate Document <span class="tag">CHECK</span></h3>
+      <input type="file" id="candidateFile" accept=".txt,.pdf,.docx,.md" />
+      <textarea id="candidateText" placeholder="Upload a PDF/DOCX/TXT file or paste Candidate document text here..."></textarea>
+      <div class="meta" id="candidateMeta">0 words</div>
+    </div>
+  </section>
+
+  <div class="actions">
+    <button id="compareBtn" class="btn-primary">Compare Documents</button>
+    <button id="clearBtn" class="btn-secondary">Clear</button>
+    <button id="printBtn" class="btn-print">Print / Save PDF Report</button>
+  </div>
+
+  <div id="status"></div>
+  <div id="result"></div>
+</main>
+
+<footer>
+  © 2026 DocuSimilarity AI. All rights reserved. • Support: documentsimilarityai@gmail.com
+</footer>
+
+<script>
+  // Configure PDF.js worker
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  }
+
+  const masterFileEl = document.getElementById("masterFile");
+  const candidateFileEl = document.getElementById("candidateFile");
+  const masterTextEl = document.getElementById("masterText");
+  const candidateTextEl = document.getElementById("candidateText");
+  const masterMetaEl = document.getElementById("masterMeta");
+  const candidateMetaEl = document.getElementById("candidateMeta");
+  const compareBtn = document.getElementById("compareBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const printBtn = document.getElementById("printBtn");
+  const statusEl = document.getElementById("status");
+  const resultEl = document.getElementById("result");
+
+  function wordCount(str) {
+    const t = str.trim();
+    return t ? t.split(/\s+/).length : 0;
+  }
+
+  function updateMeta() {
+    masterMetaEl.textContent = wordCount(masterTextEl.value) + " words";
+    candidateMetaEl.textContent = wordCount(candidateTextEl.value) + " words";
+  }
+
+  masterTextEl.addEventListener("input", updateMeta);
+  candidateTextEl.addEventListener("input", updateMeta);
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#039;");
+  }
+
+  async function extractText(file) {
+    if (!file) return "";
+    const name = file.name.toLowerCase();
+
+    if (name.endsWith(".pdf")) {
+      const buf = await file.arrayBuffer();
+      const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+      let text = "";
+      for (let i = 1; i <= pdf.numPages; i++) {
+        const page = await pdf.getPage(i);
+        const content = await page.getTextContent();
+        text += content.items.map(item => item.str).join(" ") + "\n";
+      }
+      return text.trim();
+    }
+
+    if (name.endsWith(".docx")) {
+      const buf = await file.arrayBuffer();
+      const res = await mammoth.extractRawText({ arrayBuffer: buf });
+      return (res.value || "").trim();
+    }
+
+    // TXT, MD, other plain text
+    return (await file.text()).trim();
+  }
+
+  masterFileEl.addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    statusEl.textContent = "Reading Master document...";
+    try {
+      masterTextEl.value = await extractText(file);
+      updateMeta();
+      statusEl.textContent = "";
+    } catch (err) {
+      statusEl.textContent = "Failed to read Master file: " + err.message;
+    }
+  });
+
+  candidateFileEl.addEventListener("change", async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    statusEl.textContent = "Reading Candidate document...";
+    try {
+      candidateTextEl.value = await extractText(file);
+      updateMeta();
+      statusEl.textContent = "";
+    } catch (err) {
+      statusEl.textContent = "Failed to read Candidate file: " + err.message;
+    }
+  });
+
+  // Highlight matching words/phrases in Candidate text in Light Yellow
+  function highlightCandidateText(candidateText, matchedPassages) {
+    let html = escapeHtml(candidateText);
+    if (!matchedPassages || !matchedPassages.length) return html;
+
+    for (const m of matchedPassages) {
+      const phrase = (m.candidateText || "").trim();
+      if (phrase.length < 4) continue;
+      const escapedPhrase = escapeHtml(phrase).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escapedPhrase, "gi");
+      html = html.replace(regex, (match) => `<mark>${match}</mark>`);
+    }
+    return html;
+  }
+
+  compareBtn.addEventListener("click", async () => {
+    const masterText = masterTextEl.value.trim();
+    const candidateText = candidateTextEl.value.trim();
+
+    if (!masterText || !candidateText) {
+      statusEl.textContent = "Please provide both Master and Candidate documents.";
+      return;
+    }
+
+    compareBtn.disabled = true;
+    compareBtn.textContent = "Comparing...";
+    statusEl.textContent = "Analyzing documents with Gemini AI...";
+    resultEl.innerHTML = "";
+    printBtn.style.display = "none";
+
+    try {
+      const res = await fetch("/api/compare", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ masterText, candidateText })
+      });
+
+      const raw = await res.text();
+      let data;
+      try {
+        data = JSON.parse(raw);
+      } catch {
+        throw new Error("Server returned invalid JSON: " + raw.slice(0, 120));
+      }
+
+      if (!res.ok || data.error) {
+        throw new Error(data.error || `Server error (${res.status})`);
+      }
+
+      const score = Math.max(0, Math.min(100, Math.round(Number(data.similarityScore) || 0)));
+      const verdictRaw = String(data.verdict || "").toLowerCase();
+      let verdictClass = "moderate";
+      let verdictLabel = data.verdict || "Moderate";
+      if (verdictRaw.includes("low")) { verdictClass = "low"; verdictLabel = "Low Similarity"; }
+      else if (verdictRaw.includes("high")) { verdictClass = "high"; verdictLabel = "High Similarity"; }
+      else if (verdictRaw.includes("mod")) { verdictClass = "moderate"; verdictLabel = "Moderate Similarity"; }
+
+      const matches = Array.isArray(data.matchedPassages) ? data.matchedPassages : [];
+      const matchesHtml = matches.map((m) => `
+        <div class="match">
+          <div class="match-head">
+            <span>Matched Passage</span>
+            <span>Similarity: ${Math.round(Number(m.similarity) || 0)}%</span>
+          </div>
+          <p><strong>Candidate:</strong> <mark>${escapeHtml(m.candidateText || "")}</mark></p>
+          <p><strong>Master:</strong> ${escapeHtml(m.masterText || "")}</p>
+        </div>
+      `).join("");
+
+      const highlightedCandidate = highlightCandidateText(candidateText, matches);
+
+      resultEl.innerHTML = `
+        <div class="result-card" id="reportCard">
+          <div class="score-wrap">
+            <div>
+              <div style="font-size:0.8rem;color:var(--muted);font-weight:700;">OVERALL SIMILARITY</div>
+              <div class="score">${score}%</div>
+            </div>
+            <span class="verdict ${verdictClass}">${escapeHtml(verdictLabel)}</span>
+          </div>
+
+          <p class="summary">${escapeHtml(data.summary || "Comparison completed.")}</p>
+
+          <h4 style="margin:0 0 10px;color:#fff;">Matched Passages (${matches.length})</h4>
+          ${matchesHtml || "<p style='color:var(--muted);'>No direct matched passages reported.</p>"}
+
+          <h4 style="margin:20px 0 10px;color:#fff;">Candidate Document — Light Yellow Highlights</h4>
+          <div class="box" style="max-height:280px;overflow:auto;line-height:1.65;font-size:0.92rem;">
+            ${highlightedCandidate}
+          </div>
+        </div>
+      `;
+
+      statusEl.textContent = "";
+      printBtn.style.display = "inline-block";
+    } catch (err) {
+      statusEl.textContent = "Comparison failed: " + err.message;
+      resultEl.innerHTML = `
+        <div class="result-card" style="border-color:#ef4444;">
+          <strong style="color:#fca5a5;">Error:</strong>
+          <p style="margin:8px 0 0;">${escapeHtml(err.message)}</p>
+        </div>
+      `;
+    } finally {
+      compareBtn.disabled = false;
+      compareBtn.textContent = "Compare Documents";
+    }
+  });
+
+  clearBtn.addEventListener("click", () => {
+    masterFileEl.value = "";
+    candidateFileEl.value = "";
+    masterTextEl.value = "";
+    candidateTextEl.value = "";
+    resultEl.innerHTML = "";
+    statusEl.textContent = "";
+    printBtn.style.display = "none";
+    updateMeta();
+  });
+
+  printBtn.addEventListener("click", () => window.print());
+</script>
+</body>
+</html>
