@@ -322,7 +322,7 @@
   function renderReportsList(){ const c=document.getElementById('reportsListGlobal'); if(c) c.innerHTML=savedReports.map(r=>`<div class="border p-2 rounded-lg flex justify-between"><span>${escapeHtml(r.title)}</span><button class="deleteReportBtn text-red-500" data-id="${r.id}">Del</button></div>`).join(''); document.querySelectorAll('.deleteReportBtn').forEach(btn=>btn.onclick=()=>deleteReport(btn.dataset.id)); }
 
   // ======================= REAL DRIVE & SERVER CONNECTION =======================
-  const CLIENT_ID = 'YOUR_GOOGLE_CLIENT_ID.apps.googleusercontent.com';
+  const CLIENT_ID = '909841080234-ldc0b4ve20eosiqj4itf4tl3lsvv6djf.apps.googleusercontent.com';
   const API_KEY = 'YOUR_GOOGLE_API_KEY';
   let tokenClient;
   async function pickRealDriveFile(callback) {
