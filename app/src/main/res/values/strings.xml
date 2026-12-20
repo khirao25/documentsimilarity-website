@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">DocuSimilarity AI</string>
+    <string name="auth_subtitle">51 Active Gemini Modules • Cloud Sync • PDF Reports</string>
+    <string name="sign_in_label">Sign In</string>
+    <string name="sign_up_label">Sign Up</string>
+    <string name="master_file_label">Master File</string>
+    <string name="candidate_file_label">Candidate File</string>
+    <string name="run_analysis_label">Run Analysis</string>
+    <string name="saved_reports_label">Saved Reports</string>
+    <string name="community_hub_label">Community Hub</string>
+    <string name="live_chat_label">Live Chat</string>
+    <string name="student_toolkit_label">Student AI Toolkit</string>
+    <string name="document_generator_label">Document Generator</string>
+    <string name="my_account_label">My Account</string>
+    <string name="sign_out_label">Sign Out</string>
+    <string name="pro_plans_label">Pro &amp; Credits</string>
+    <string name="legal_privacy_label">Privacy &amp; Legal</string>
+    <string name="support_contact_email" translatable="false">documentsimilarityai@gmail.com</string>
+    <string name="copyright_notice">© 2026 Document Similarity AI. All rights reserved.</string>
+
+    <!-- Live production AdMob IDs (used in release builds; debug builds override with official Google test IDs in src/debug/res/values/admob_ids.xml) -->
+    <string name="admob_app_id" translatable="false">ca-app-pub-6559715478019608~2628150725</string>
+    <string name="admob_banner_unit_id" translatable="false">ca-app-pub-6559715478019608/6456907063</string>
+    <string name="admob_interstitial_unit_id" translatable="false">ca-app-pub-6559715478019608/6477088362</string>
+    <string name="admob_rewarded_unit_id" translatable="false">ca-app-pub-6559715478019608/3064456961</string>
+    <string name="admob_native_unit_id" translatable="false">ca-app-pub-6559715478019608/6812130288</string>
+    <string name="ad_label_badge">Ad</string>
+    <string name="ad_loading_banner">Loading sponsored banner…</string>
+    <string name="ad_loading_native">Loading sponsored recommendation…</string>
+</resources>

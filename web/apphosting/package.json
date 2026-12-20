@@ -1,0 +1,13 @@
+{
+  "name": "docusimilarity-web",
+  "version": "1.0.0",
+  "description": "DocuSimilarity AI static site & compliance endpoints for Firebase App Hosting",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node -e \"console.log('DocuSimilarity AI web bundle ready')\"",
+    "start": "node server.js"
+  }
+}

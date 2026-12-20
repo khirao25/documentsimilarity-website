@@ -1,0 +1,382 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and contact profile stored privately under the user's UID.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "email": {
+          "type": "string",
+          "description": "Verified account email address."
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Display full name."
+        },
+        "firstName": {
+          "type": "string",
+          "description": "Given name."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "Family name."
+        },
+        "address": {
+          "type": "string",
+          "description": "Street address."
+        },
+        "city": {
+          "type": "string",
+          "description": "City name."
+        },
+        "state": {
+          "type": "string",
+          "description": "State or province."
+        },
+        "country": {
+          "type": "string",
+          "description": "Country name."
+        },
+        "phone": {
+          "type": "string",
+          "description": "Contact phone number."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when last updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "email",
+        "fullName",
+        "firstName",
+        "lastName",
+        "address",
+        "city",
+        "state",
+        "country",
+        "phone",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WorkspaceFile": {
+      "title": "WorkspaceFile",
+      "description": "Uploaded or pasted Master/Candidate document stored for similarity comparison.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "role": {
+          "type": "string",
+          "enum": ["MASTER", "CANDIDATE"],
+          "description": "Comparison slot role."
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Document file name."
+        },
+        "sourceLabel": {
+          "type": "string",
+          "description": "Origin of the file (Device, Paste, Sample, WebDAV)."
+        },
+        "content": {
+          "type": "string",
+          "description": "Extracted plain-text content."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when added (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "role",
+        "fileName",
+        "sourceLabel",
+        "content",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SavedReport": {
+      "title": "SavedReport",
+      "description": "Saved similarity analysis report with score, matched phrase count, summary, and exportable HTML.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase Auth UID."
+        },
+        "title": {
+          "type": "string",
+          "description": "Report display title."
+        },
+        "moduleName": {
+          "type": "string",
+          "description": "Analysis module name."
+        },
+        "masterName": {
+          "type": "string",
+          "description": "Master document name."
+        },
+        "candidateName": {
+          "type": "string",
+          "description": "Candidate document name."
+        },
+        "similarityPercent": {
+          "type": "integer",
+          "description": "Overall similarity percentage (0-100)."
+        },
+        "matchCount": {
+          "type": "integer",
+          "description": "Number of matched n-gram phrases."
+        },
+        "summaryText": {
+          "type": "string",
+          "description": "AI insight summary text."
+        },
+        "reportHtml": {
+          "type": "string",
+          "description": "Exportable HTML report markup."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "moduleName",
+        "masterName",
+        "candidateName",
+        "similarityPercent",
+        "matchCount",
+        "summaryText",
+        "reportHtml",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityPost": {
+      "title": "CommunityPost",
+      "description": "Shared academic community post or admin announcement (no PII).",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "Author Firebase Auth UID."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Public display name."
+        },
+        "visibility": {
+          "type": "string",
+          "enum": ["community"],
+          "description": "Shared visibility scope."
+        },
+        "title": {
+          "type": "string",
+          "description": "Optional announcement title."
+        },
+        "message": {
+          "type": "string",
+          "description": "Post body."
+        },
+        "announcement": {
+          "type": "boolean",
+          "description": "True for admin announcements."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when created (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when updated (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "visibility",
+        "title",
+        "message",
+        "announcement",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Realtime community live chat message with optional text attachment preview (no PII).",
+      "type": "object",
+      "properties": {
+        "authorId": {
+          "type": "string",
+          "description": "Author Firebase Auth UID."
+        },
+        "authorName": {
+          "type": "string",
+          "description": "Public display name."
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["general"],
+          "description": "Chat channel identifier."
+        },
+        "message": {
+          "type": "string",
+          "description": "Message text."
+        },
+        "attachmentName": {
+          "type": "string",
+          "description": "Optional attached document filename."
+        },
+        "attachmentPreview": {
+          "type": "string",
+          "description": "Optional attached document snippet."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when sent (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "authorId",
+        "authorName",
+        "channel",
+        "message",
+        "createdAt"
+      ]
+    },
+    "AdminMarker": {
+      "title": "AdminMarker",
+      "description": "Server-managed administrator role marker keyed by UID.",
+      "type": "object",
+      "properties": {
+        "grantedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when granted."
+        }
+      }
+    },
+    "PurchaseRecord": {
+      "title": "PurchaseRecord",
+      "description": "User purchase history record for Google Play Billing subscriptions, credit packs, or rewarded credits.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "productId": { "type": "string" },
+        "title": { "type": "string" },
+        "purchaseType": { "type": "string", "enum": ["SUBS", "INAPP", "REWARDED"] },
+        "formattedPrice": { "type": "string" },
+        "creditsGranted": { "type": "integer" },
+        "purchaseTokenHash": { "type": "string" },
+        "status": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "productId", "title", "purchaseType", "formattedPrice", "creditsGranted", "purchaseTokenHash", "status", "createdAt"]
+    },
+    "BillingEntitlement": {
+      "title": "BillingEntitlement",
+      "description": "Synced credit balance and subscription tier state for the authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "remainingCredits": { "type": "integer" },
+        "activePlanId": { "type": "string" },
+        "proActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "remainingCredits", "activePlanId", "proActive", "updatedAt"]
+    },
+    "RewardEvent": {
+      "title": "RewardEvent",
+      "description": "Server-verified AdMob Rewarded SSV transaction record written exclusively by Firebase Functions.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "customData": { "type": "string" },
+        "adUnitId": { "type": "string" },
+        "adNetwork": { "type": "string" },
+        "rewardItem": { "type": "string" },
+        "creditsGranted": { "type": "integer" },
+        "verificationMode": { "type": "string" },
+        "ssvVerified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "transactionId", "customData", "adUnitId", "creditsGranted", "verificationMode", "ssvVerified", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user account and contact details owned by userId."
+    },
+    "/users/{userId}/workspace_files/{fileId}": {
+      "schema": { "$ref": "#/entities/WorkspaceFile" },
+      "description": "Private Master/Candidate comparison documents scoped to userId."
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/SavedReport" },
+      "description": "Private saved similarity analysis reports scoped to userId."
+    },
+    "/users/{userId}/purchases/{purchaseId}": {
+      "schema": { "$ref": "#/entities/PurchaseRecord" },
+      "description": "Private purchase and credit grant history scoped to userId."
+    },
+    "/users/{userId}/entitlements/{entitlementId}": {
+      "schema": { "$ref": "#/entities/BillingEntitlement" },
+      "description": "Private synced subscription tier and remaining credits scoped to userId."
+    },
+    "/users/{userId}/reward_events/{rewardId}": {
+      "schema": { "$ref": "#/entities/RewardEvent" },
+      "description": "Read-only server-verified AdMob rewarded video SSV records scoped to userId."
+    },
+    "/community_posts/{postId}": {
+      "schema": { "$ref": "#/entities/CommunityPost" },
+      "description": "Shared community announcements and peer discussions."
+    },
+    "/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Shared realtime community live chat messages."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminMarker" },
+      "description": "Read-only admin role lookup documents."
+    }
+  }
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.aistudio.docusimilarity.kxmrqt",
+      "sha256_cert_fingerprints": [
+        "E2:37:82:DA:54:CC:68:3E:44:E6:CB:8D:AF:16:7F:2A:9D:AF:2E:F5:8B:01:B1:61:AF:8E:B0:17:DE:8C:86:5E"
+      ]
+    }
+  }
+]

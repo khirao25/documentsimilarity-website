@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delete User Account — Document Similarity AI (DocuSimilarity AI)</title>
+  <meta name="description" content="Official Google Play Data Safety account deletion instructions and request portal for Document Similarity AI (DocuSimilarity AI)." />
+  <link rel="canonical" href="https://documentsimilarity.com/delete-account" />
+  <style>
+    :root { --navy: #071a3b; --navy-mid: #1e3a8a; --red: #dc2626; --red-dark: #991b1b; --bg: #f8fafc; --ink: #0f172a; --muted: #475569; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    .topbar { background: var(--navy); color: #fff; padding: 16px 20px; }
+    .topbar-inner { max-width: 840px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .topbar a { color: #e2e8f0; text-decoration: none; font-size: 14px; font-weight: 600; margin-left: 14px; }
+    .topbar .brand { margin-left: 0; font-size: 18px; font-weight: 800; color: #fff; }
+    .wrap { max-width: 840px; margin: 28px auto; padding: 0 20px; }
+    .card { background: #fff; border: 1px solid #fecaca; border-radius: 16px; padding: 30px; box-shadow: 0 4px 18px rgba(15,23,42,0.05); }
+    h1 { margin-top: 0; color: var(--red-dark); font-size: 26px; }
+    h2 { color: var(--navy); font-size: 18px; margin-top: 24px; border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; }
+    .warn { background: #fef2f2; border-left: 4px solid var(--red); padding: 12px 16px; border-radius: 8px; font-size: 14px; color: #7f1d1d; margin-bottom: 20px; }
+    .box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 18px; margin-top: 12px; }
+    label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+    input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; margin-bottom: 12px; font-family: inherit; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+    .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 14px; border: none; cursor: pointer; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-navy { background: var(--navy-mid); color: #fff; }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin: 28px 0; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="https://documentsimilarity.com/">DocuSimilarity AI</a>
+      <div>
+        <a href="https://documentsimilarity.com/">Home</a>
+        <a href="https://documentsimilarity.com/privacy-policy">Privacy Policy</a>
+        <a href="https://documentsimilarity.com/delete-account">Delete Account</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <article class="card">
+      <h1>Delete User Account &amp; Data — Document Similarity AI (DocuSimilarity AI)</h1>
+      <div class="warn">
+        <strong>Permanent Action:</strong> Deleting your DocuSimilarity AI account immediately erases your user profile, uploaded Master/Candidate workspace files, saved similarity reports, purchase logs, notification preferences, and Firebase Authentication identity. Active Google Play subscriptions must also be canceled in the Google Play Store.
+      </div>
+
+      <h2>Option 1: Instant Self-Service Account Deletion Inside the Android App</h2>
+      <ol>
+        <li>Open <strong>DocuSimilarity AI</strong> on your Android device (or tap the button below to launch the app directly via Android App Links).</li>
+        <li>Open the navigation drawer (<strong>Sidebar</strong>) and tap <strong>My Account</strong>.</li>
+        <li>Scroll to <strong>Account Deletion &amp; Data Control</strong> and tap <strong>Delete My Account Permanently</strong>.</li>
+        <li>Confirm with Google Identity verification to erase all cloud records immediately.</li>
+      </ol>
+      <div class="btn-row">
+        <a class="btn btn-danger" href="docusimilarity://delete-account">Open Delete Account in Android App</a>
+        <a class="btn btn-navy" href="https://documentsimilarity.com/privacy-policy">Review Privacy Policy</a>
+      </div>
+
+      <h2>Option 2: Request Account Deletion Without Device Access (Email Form)</h2>
+      <p>If you uninstalled the app and want our privacy team to process a verified deletion request for your Google account, submit your registered email below or write directly to <a href="mailto:documentsimilarityai@gmail.com">documentsimilarityai@gmail.com</a>. Requests are processed within 7 days.</p>
+
+      <div class="box">
+        <label for="regEmail">Registered Google Account Email</label>
+        <input id="regEmail" type="email" placeholder="you@gmail.com" />
+        <label for="reason">Optional Reason / Notes</label>
+        <textarea id="reason" rows="3" placeholder="Please permanently delete my Document Similarity AI account and all associated cloud data."></textarea>
+        <button type="button" class="btn btn-danger" onclick="sendDeletionRequest()">Compose Verified Deletion Email</button>
+      </div>
+
+      <h2>Data Categories Deleted vs. Retention</h2>
+      <ul>
+        <li><strong>Deleted Immediately:</strong> Firebase Auth user record, Firestore profile (<code>users/{uid}</code>), uploaded workspace documents (<code>workspace_files</code>), saved similarity audit reports (<code>reports</code>), credit &amp; purchase logs (<code>purchases</code>, <code>entitlements</code>), and notification preferences.</li>
+        <li><strong>Subscriptions:</strong> Google Play Store billing receipts remain subject to Google Play Store retention policies; please cancel auto-renewing Pro plans directly in Google Play &rarr; Subscriptions.</li>
+      </ul>
+    </article>
+
+    <footer>
+      <p>&copy; 2026 Document Similarity AI. All rights reserved. &bull; Support: <a href="mailto:documentsimilarityai@gmail.com">documentsimilarityai@gmail.com</a></p>
+    </footer>
+  </main>
+
+  <script>
+    function sendDeletionRequest() {
+      var email = (document.getElementById('regEmail').value || '').trim();
+      var notes = (document.getElementById('reason').value || 'Please permanently delete my Document Similarity AI account and all associated cloud data.').trim();
+      var subject = encodeURIComponent('Account Deletion Request — Document Similarity AI');
+      var body = encodeURIComponent('Registered Account Email: ' + (email || '[Enter your Google account email]') + '\n\nRequest Details:\n' + notes);
+      window.location.href = 'mailto:documentsimilarityai@gmail.com?subject=' + subject + '&body=' + body;
+    }
+  </script>
+</body>
+</html>

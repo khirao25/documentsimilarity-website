@@ -1,0 +1,6 @@
+{
+  "name": "DocuSimilarity AI",
+  "description": "AI-powered document similarity analyzer with 50+ intelligence modules, PDF/HTML report export, community hub, live chat, and student toolkit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
